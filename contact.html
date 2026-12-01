@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us | Discount Buddy</title>
+  <meta name="description" content="Get in touch with the Discount Buddy team — support for diners, restaurant partnerships, press and general enquiries.">
+  <meta name="theme-color" content="#8B5CF6">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Contact</span>
+        <h1>We'd love to <span class="grad-text--brand">hear from you</span></h1>
+        <p>Questions about a deal, a booking or partnering with us? Drop us a message.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:48px">
+      <div class="container split" style="align-items:start">
+        <div>
+          <div class="grid" style="gap:16px">
+            <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile" style="margin:0;flex-shrink:0">✉️</div><div><h3 style="margin-bottom:4px">Email</h3><p><a href="mailto:discountbuddy@markitupgroup.com" style="color:var(--purple-700);font-weight:600">discountbuddy@markitupgroup.com</a><br>We aim to reply within one working day.</p></div></div>
+            <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile icon-tile--orange" style="margin:0;flex-shrink:0">🍽️</div><div><h3 style="margin-bottom:4px">Restaurant partnerships</h3><p>Want to join? The fastest route is our <a href="partners.html#join" style="color:var(--purple-700);font-weight:600">partner application</a>.</p></div></div>
+            <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile icon-tile--green" style="margin:0;flex-shrink:0">📱</div><div><h3 style="margin-bottom:4px">In-app support</h3><p>Already using the app? Go to <b>Profile → Help &amp; Support</b> for help with a specific deal or booking.</p></div></div>
+            <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile icon-tile--blue" style="margin:0;flex-shrink:0">🏢</div><div><h3 style="margin-bottom:4px">Company</h3><p>Discount Buddy is operated by MarkitUp Group Limited, United Kingdom. <a href="https://markitupgroup.com" target="_blank" rel="noopener" style="color:var(--purple-700);font-weight:600">markitupgroup.com</a></p></div></div>
+          </div>
+        </div>
+        <div class="form-card">
+          <form id="contact-form" novalidate>
+            <h2 style="font-size:1.6rem;margin-bottom:20px">Send us a message</h2>
+            <div class="form-grid">
+              <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name"><span class="err"></span></div>
+              <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"><span class="err"></span></div>
+              <div class="field field--full"><label for="c-topic">Topic</label>
+                <select id="c-topic" name="topic">
+                  <option value="support">Help with the app</option>
+                  <option value="deal">Problem with a deal or booking</option>
+                  <option value="partner">Restaurant partnership</option>
+                  <option value="press">Press &amp; media</option>
+                  <option value="careers">Careers</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+              <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required placeholder="How can we help?"></textarea><span class="err"></span></div>
+            </div>
+            <button class="btn btn--primary btn--block" type="submit" style="margin-top:18px">Send message</button>
+            <p class="muted" style="font-size:.82rem;margin:12px 0 0">This opens your email app with your message ready to send. See our <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</p>
+          </form>
+          <div class="form-success" role="status"><div class="big">✓</div><h3>Almost there!</h3><p class="muted">Your email app should have opened with your message — just hit send. If it didn't, email us at discountbuddy@markitupgroup.com.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

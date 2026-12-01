@@ -1,0 +1,12 @@
+{
+  "name": "Discount Buddy",
+  "short_name": "Discount Buddy",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#8B5CF6",
+  "icons": [
+    { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/img/icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
