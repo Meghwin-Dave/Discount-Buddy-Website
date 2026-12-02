@@ -27,7 +27,7 @@
       <div class="container split" style="align-items:start">
         <div>
           <div class="grid" style="gap:16px">
-            <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile" style="margin:0;flex-shrink:0">✉️</div><div><h3 style="margin-bottom:4px">Email</h3><p><a href="mailto:discountbuddy@markitupgroup.com" style="color:var(--purple-700);font-weight:600">discountbuddy@markitupgroup.com</a><br>We aim to reply within one working day.</p></div></div>
+            <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile" style="margin:0;flex-shrink:0">✉️</div><div><h3 style="margin-bottom:4px">Email</h3><p><a href="mailto:discountbuddy@markitupgroup.com" data-contact-email style="color:var(--purple-700);font-weight:600">discountbuddy@markitupgroup.com</a><br>We aim to reply within one working day.</p></div></div>
             <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile icon-tile--orange" style="margin:0;flex-shrink:0">🍽️</div><div><h3 style="margin-bottom:4px">Restaurant partnerships</h3><p>Want to join? The fastest route is our <a href="partners.html#join" style="color:var(--purple-700);font-weight:600">partner application</a>.</p></div></div>
             <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile icon-tile--green" style="margin:0;flex-shrink:0">📱</div><div><h3 style="margin-bottom:4px">In-app support</h3><p>Already using the app? Go to <b>Profile → Help &amp; Support</b> for help with a specific deal or booking.</p></div></div>
             <div class="card" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><div class="icon-tile icon-tile--blue" style="margin:0;flex-shrink:0">🏢</div><div><h3 style="margin-bottom:4px">Company</h3><p>Discount Buddy is operated by MarkitUp Group Limited, United Kingdom. <a href="https://markitupgroup.com" target="_blank" rel="noopener" style="color:var(--purple-700);font-weight:600">markitupgroup.com</a></p></div></div>
@@ -46,15 +46,16 @@
                   <option value="partner">Restaurant partnership</option>
                   <option value="press">Press &amp; media</option>
                   <option value="careers">Careers</option>
-                  <option value="other">Something else</option>
+                  <option value="privacy">Privacy &amp; my data</option>
+                  <option value="general">Something else</option>
                 </select>
               </div>
-              <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required placeholder="How can we help?"></textarea><span class="err"></span></div>
+              <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required minlength="10" maxlength="5000" placeholder="How can we help?"></textarea><span class="err"></span></div>
             </div>
             <button class="btn btn--primary btn--block" type="submit" style="margin-top:18px">Send message</button>
-            <p class="muted" style="font-size:.82rem;margin:12px 0 0">This opens your email app with your message ready to send. See our <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</p>
+            <p class="muted" style="font-size:.82rem;margin:12px 0 0">We'll reply to the email address you give us. See our <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</p>
           </form>
-          <div class="form-success" role="status"><div class="big">✓</div><h3>Almost there!</h3><p class="muted">Your email app should have opened with your message — just hit send. If it didn't, email us at discountbuddy@markitupgroup.com.</p></div>
+          <div class="form-success" role="status"><div class="big">✓</div><h3 id="contact-success-title">Message sent</h3><p class="muted" id="contact-success-text">Thanks! We'll get back to you within 1–2 working days.</p></div>
         </div>
       </div>
     </section>
