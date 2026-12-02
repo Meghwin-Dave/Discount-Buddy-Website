@@ -635,3 +635,7 @@ p { margin: 0 0 1em; }
 .inline-form input { flex: 1; min-width: 200px; padding: 13px 18px; border-radius: 999px; border: 1.5px solid var(--divider, #E5DEF5); font: inherit; }
 .stamp-card .gift { font-size: 1.1rem; }
 .mini-rest .img { display: grid; place-items: center; }
+.hero-kicker { margin: 0 0 10px; font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--purple-700); }
+.seo-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.seo-links a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: .88rem; font-weight: 600; color: #3B3552; }
+.seo-links a:hover { border-color: var(--purple); color: var(--purple-700); }

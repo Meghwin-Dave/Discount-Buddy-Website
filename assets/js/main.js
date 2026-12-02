@@ -54,6 +54,40 @@
   };
   const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
+  /* ---------------- SEO helpers (dynamic pages) ---------------- */
+  const SITE_URL = "https://discountbuddyapp.co.uk";
+  function upsert(selector, create) {
+    let el = document.head.querySelector(selector);
+    if (!el) { el = create(); document.head.appendChild(el); }
+    return el;
+  }
+  function metaTag(attr, key, value) {
+    if (value == null) return;
+    upsert(`meta[${attr}="${key}"]`, () => { const m = document.createElement("meta"); m.setAttribute(attr, key); return m; }).setAttribute("content", value);
+  }
+  function linkTag(rel, href, hreflang) {
+    const sel = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]`;
+    upsert(sel, () => { const l = document.createElement("link"); l.rel = rel; if (hreflang) l.hreflang = hreflang; return l; }).href = href;
+  }
+  function setMeta({ title, description, path, robots, image }) {
+    if (title) { document.title = title; metaTag("property", "og:title", title); metaTag("name", "twitter:title", title); }
+    if (description) { metaTag("name", "description", description); metaTag("property", "og:description", description); metaTag("name", "twitter:description", description); }
+    if (path) {
+      const url = SITE_URL + path;
+      linkTag("canonical", url); linkTag("alternate", url, "en-GB"); linkTag("alternate", url, "x-default");
+      metaTag("property", "og:url", url);
+    }
+    if (robots) metaTag("name", "robots", robots);
+    if (image) { metaTag("property", "og:image", image); metaTag("name", "twitter:image", image); }
+  }
+  function setJsonLd(id, data) {
+    const el = upsert(`script#${id}`, () => { const sc = document.createElement("script"); sc.type = "application/ld+json"; sc.id = id; return sc; });
+    el.textContent = JSON.stringify(data);
+  }
+  const crumbsLd = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE_URL + path })) });
+  const INDEX = "index, follow, max-image-preview:large, max-snippet:-1";
+  const NOINDEX = "noindex, follow";
+
   /* ---------------- Storage helpers (never required) ---------------- */
   const store = {
     get(k, d) { try { const v = localStorage.getItem("db_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -575,7 +609,8 @@
     search.value = state.q;
     if ([...sortSel.options].some((o) => o.value === state.sort)) sortSel.value = state.sort;
     const cityObj = () => cities.find((c) => c.slug === state.city);
-    const cityName = () => (state.city === "all" ? "the UK" : (cityObj() || {}).name || state.city);
+    const titleCase = (slug) => slug.replace(/-/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
+    const cityName = () => (state.city === "all" ? "the UK" : (cityObj() || {}).name || titleCase(state.city));
 
     function drawCities() {
       citySel.innerHTML = `<option value="all">All cities</option>` + cities.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}${c.status === "live" ? "" : " (soon)"}</option>`).join("");
@@ -590,8 +625,18 @@
     function markCuisine() {
       $$(".cuisine", row).forEach((b) => b.classList.toggle("is-on", state.endingSoon ? b.dataset.c === "__ending" : b.dataset.c === state.cuisine));
     }
+    function drawSeoLinks() {
+      const box = $("#seo-links"); if (!box) return;
+      const city = cityObj();
+      const cuisineLinks = cuisines.filter((c) => c.restaurants_count > 0).map((c) => city
+        ? `<a href="restaurants.html?city=${encodeURIComponent(city.slug)}&amp;cuisine=${encodeURIComponent(c.slug)}">${esc(c.name)} restaurant deals in ${esc(city.name)}</a>`
+        : `<a href="restaurants.html?cuisine=${encodeURIComponent(c.slug)}">${esc(c.name)} restaurant deals</a>`);
+      const cityLinks = cities.filter((c) => c.status === "live" && (!city || c.slug !== city.slug)).map((c) => `<a href="restaurants.html?city=${encodeURIComponent(c.slug)}">Restaurant deals in ${esc(c.name)}</a>`);
+      box.innerHTML = (cuisineLinks.length ? `<h3 style="font-size:1.05rem;margin:22px 0 0">Popular cuisines${city ? " in " + esc(city.name) : ""}</h3><nav class="seo-links" aria-label="Cuisines">${cuisineLinks.join("")}</nav>` : "")
+        + (cityLinks.length ? `<h3 style="font-size:1.05rem;margin:22px 0 0">${city ? "Other cities" : "Cities"}</h3><nav class="seo-links" aria-label="Cities">${cityLinks.join("")}</nav>` : "");
+    }
     function loadCuisines() {
-      return cachedApi("cuisines" + (state.city !== "all" ? `?city=${encodeURIComponent(state.city)}` : "")).then((c) => { cuisines = c; drawCuisines(); headings(); }).catch(() => { cuisines = []; drawCuisines(); });
+      return cachedApi("cuisines" + (state.city !== "all" ? `?city=${encodeURIComponent(state.city)}` : "")).then((c) => { cuisines = c; drawCuisines(); headings(); drawSeoLinks(); }).catch(() => { cuisines = []; drawCuisines(); });
     }
 
     function query() {
@@ -621,9 +666,26 @@
     function headings(total = lastTotal) {
       lastTotal = total;
       const cuisineName = state.cuisine !== "all" && (cuisines.find((c) => c.slug === state.cuisine) || {}).name;
-      const cuis = state.endingSoon ? "Deals ending soon" : cuisineName ? `${cuisineName} restaurants` : "Restaurants";
-      title.textContent = `${cuis} in ${cityName()}`;
-      document.title = `${cuis} in ${cityName()} — deals & discounts | Discount Buddy`;
+      const city = state.city === "all" ? null : cityName();
+      const where = city ? `in ${city}` : "across the UK";
+      title.textContent = state.endingSoon ? `Restaurant deals ending soon ${where}` : cuisineName ? `${cuisineName} restaurant deals ${where}` : city ? `Restaurant deals in ${city}` : "Restaurant deals near you";
+      const pageTitle = cuisineName && city ? `${cuisineName} Restaurant Deals in ${city} | Discount Buddy`
+        : cuisineName ? `${cuisineName} Restaurant Deals & Offers | Discount Buddy`
+        : city ? `${city} Restaurant Deals & 2-for-1 Offers | Discount Buddy`
+        : "Restaurant Deals & Discounts Near You | Discount Buddy";
+      const kind = `${cuisineName ? cuisineName + " " : ""}restaurant${total === 1 ? "" : "s"}`;
+      const description = `Browse ${total ? fmtInt(total) + " " : ""}${kind} ${where} with live deals: 2-for-1 mains, money off the bill, combos and free extras. Redeem free in the Discount Buddy app.`;
+      const u = new URLSearchParams();
+      if (state.city !== "all") u.set("city", state.city);
+      if (state.cuisine !== "all") u.set("cuisine", state.cuisine);
+      const comingSoon = !!(city && cityObj() && cityObj().status !== "live");
+      const indexable = !state.q && !state.open && !state.favOnly && !state.endingSoon && state.page === 1 && ["recommended", "distance"].includes(state.sort) && !comingSoon;
+      setMeta({ title: pageTitle, description, path: "/restaurants.html" + (u.toString() ? "?" + u : ""), robots: indexable ? INDEX : NOINDEX });
+      const crumbs = [["Home", "/"], ["Restaurants", "/restaurants.html"]];
+      if (city) crumbs.push([city, `/restaurants.html?city=${encodeURIComponent(state.city)}`]);
+      if (cuisineName && city) crumbs.push([cuisineName, `/restaurants.html?${u}`]);
+      setJsonLd("ld-breadcrumbs", { "@context": "https://schema.org", ...crumbsLd(crumbs) });
+      const seoH = $("#seo-heading"); if (seoH) seoH.textContent = city ? `Restaurant deals in ${city} with Discount Buddy` : "Restaurant deals with Discount Buddy";
       count.textContent = total == null ? "" : `${plural(total, "place")} ${state.favOnly ? "saved" : "on Discount Buddy"}`;
     }
     function emptyState() {
@@ -642,6 +704,7 @@
         headings(d.count);
         if (state.page > d.pages && d.count) { state.page = d.pages; return render(); }
         grid.innerHTML = d.results.length ? d.results.map(restCard).join("") : emptyState();
+        setJsonLd("ld-itemlist", { "@context": "https://schema.org", "@type": "ItemList", numberOfItems: d.count, itemListElement: d.results.map((r, i) => ({ "@type": "ListItem", position: (d.page - 1) * d.page_size + i + 1, url: `${SITE_URL}/restaurant.html?slug=${encodeURIComponent(r.slug)}`, name: r.name })) });
         observeReveals(grid); bindWaitlists(grid);
         const pages = d.pages, cur = d.page;
         const nums = [];
@@ -686,7 +749,7 @@
     });
     if (state.sort === "distance") state.sort = sortSel.value = "recommended";
 
-    citiesPromise.then((c) => { cities = c; drawCities(); headings(); });
+    citiesPromise.then((c) => { cities = c; drawCities(); headings(); drawSeoLinks(); });
     loadCuisines();
     render();
   }
@@ -698,7 +761,7 @@
     const root = $("#detail");
 
     function notFound() {
-      document.title = "Restaurant not found | Discount Buddy";
+      setMeta({ title: "Restaurant not found | Discount Buddy", robots: "noindex, follow" });
       root.innerHTML = `<div class="container" style="padding:96px 0"><div class="empty"><div class="big">🔎</div><h1 style="font-size:1.8rem">We couldn't find that restaurant</h1><p class="muted">It may have left Discount Buddy or the link is incorrect.</p><a class="btn btn--primary" href="restaurants.html">Browse restaurants</a></div></div>`;
     }
     function dealCard(d) {
@@ -713,11 +776,16 @@
 
     function renderDetail(r) {
       const where = [r.area, r.city.name].filter(Boolean).join(", ");
-      document.title = `${r.name}, ${where} — deals | Discount Buddy`;
-      const meta = document.querySelector('meta[name="description"]');
-      const dealText = r.deals.length ? r.deals.map((d) => d.title).join(", ") : "Restaurant profile, menu and opening hours";
-      if (meta) meta.setAttribute("content", `${r.name} in ${where}: ${dealText}. Redeem with the Discount Buddy app.`);
       const hero = r.image || r.gallery[0];
+      const lead = r.deals[0] ? `${r.deals[0].title} at ${r.name}, ${r.city.name}.` : `${r.name}, ${where}.`;
+      const cuisineTxt = r.cuisines.length ? ` ${r.cuisines.map((c) => c.name).join(" & ")} restaurant.` : "";
+      setMeta({
+        title: `${r.name} Deals & Menu, ${r.area || r.city.name} | Discount Buddy`,
+        description: `${lead}${cuisineTxt} See live offers, menu, opening hours and reviews, then redeem free in the Discount Buddy app.`,
+        path: `/restaurant.html?slug=${encodeURIComponent(r.slug)}`,
+        robots: INDEX,
+        image: hero ? hero.large : undefined
+      });
       const totalReviews = Object.values(r.rating_distribution).reduce((a, b) => a + b, 0);
       const best = r.deals[0];
       const menuHTML = r.menu.length
@@ -753,7 +821,7 @@
               <p class="muted" style="margin-top:16px;font-size:.9rem">Deals are redeemed in the Discount Buddy app — show your QR code to staff and they'll validate it in seconds.</p>
               ${r.loyalty ? `<div class="card" style="margin-top:16px;padding:20px"><h3 style="margin-bottom:6px">🎟️ Loyalty card</h3><p style="margin:0">Collect ${plural(r.loyalty.required_visits || 0, "visit")} to earn: <b>${esc(r.loyalty.reward || "a reward")}</b>.</p></div>` : ""}
             </div>
-            <div class="tab-panel" id="tab-menu">${menuHTML}</div>
+            <div class="tab-panel" id="tab-menu"><span id="menu"></span>${menuHTML}</div>
             <div class="tab-panel" id="tab-reviews">
               ${totalReviews ? `<div class="rating-summary"><div class="big-score">${r.rating.toFixed(1)}<div class="stars">${renderStars(r.rating)}</div><small class="muted">${plural(totalReviews, "review")}</small></div><div class="bars">${Object.entries(r.rating_distribution).map(([k, v]) => `<div class="bar"><span>${k}★</span><i><b style="width:${totalReviews ? Math.round((v / totalReviews) * 100) : 0}%"></b></i><small>${v}</small></div>`).join("")}</div></div>` : ""}
               <div id="review-list">${r.reviews.length ? r.reviews.map(reviewHTML).join("") : '<p class="muted">No reviews yet. Visit, redeem a deal and be the first to review in the app.</p>'}</div>
@@ -787,12 +855,20 @@
       observeReveals(root);
 
       // JSON-LD for SEO — built only from real data
-      const ld = { "@context": "https://schema.org", "@type": "Restaurant", name: r.name, url: location.href, servesCuisine: r.cuisines.map((c) => c.name), priceRange: r.price_label, address: { "@type": "PostalAddress", streetAddress: r.address, postalCode: r.postcode || undefined, addressLocality: r.city.name, addressCountry: "GB" } };
+      const ld = { "@context": "https://schema.org", "@type": "Restaurant", name: r.name, url: `${SITE_URL}/restaurant.html?slug=${encodeURIComponent(r.slug)}`, servesCuisine: r.cuisines.map((c) => c.name), priceRange: r.price_label, address: { "@type": "PostalAddress", streetAddress: r.address, postalCode: r.postcode || undefined, addressLocality: r.city.name, addressCountry: "GB" } };
       if (hero) ld.image = hero.large;
       if (r.phone) ld.telephone = r.phone;
       if (r.latitude != null) ld.geo = { "@type": "GeoCoordinates", latitude: r.latitude, longitude: r.longitude };
-      if (r.reviews_count) ld.aggregateRating = { "@type": "AggregateRating", ratingValue: r.rating, reviewCount: r.reviews_count };
-      const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+      if (r.reviews_count) ld.aggregateRating = { "@type": "AggregateRating", ratingValue: r.rating, reviewCount: r.reviews_count, bestRating: 5, worstRating: 1 };
+      if (r.description) ld.description = r.description;
+      if (r.website) ld.sameAs = [r.website];
+      if (r.menu.length || r.menu_images.length) ld.hasMenu = `${ld.url}#menu`;
+      ld.acceptsReservations = !!r.bookings_enabled;
+      if (r.deals.length) ld.makesOffer = r.deals.map((d) => ({ "@type": "Offer", name: d.title, description: d.description || d.short_description || d.type_label, validFrom: d.starts_at, validThrough: d.ends_at, url: ld.url }));
+      const written = r.reviews.filter((x) => x.comment).slice(0, 5);
+      if (written.length) ld.review = written.map((x) => ({ "@type": "Review", author: { "@type": "Person", name: x.name }, datePublished: x.created_at.slice(0, 10), reviewBody: x.comment, reviewRating: { "@type": "Rating", ratingValue: x.rating, bestRating: 5 } }));
+      setJsonLd("ld-restaurant", ld);
+      setJsonLd("ld-breadcrumbs", { "@context": "https://schema.org", ...crumbsLd([["Home", "/"], [r.city.name, `/restaurants.html?city=${encodeURIComponent(r.city.slug)}`], [r.name, `/restaurant.html?slug=${encodeURIComponent(r.slug)}`]]) });
 
       $(".tabs", root).addEventListener("click", (e) => {
         const b = e.target.closest("[data-tab]"); if (!b) return;

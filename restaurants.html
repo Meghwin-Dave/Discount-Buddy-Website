@@ -3,8 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restaurants with deals near you | Discount Buddy</title>
-  <meta name="description" content="Browse restaurants, cafés and bars with exclusive deals: 2-for-1 mains, discounts, free extras and flash deals. Filter by city and cuisine.">
+  <title>Restaurant Deals &amp; Discounts Near You | Discount Buddy</title>
+  <meta name="description" content="Browse restaurants with live deals: 2-for-1 mains, money off the bill, combos and free extras. Filter by city and cuisine, then redeem free in the app.">
+  <!-- SEO (generated from SEO_KEYWORDS.md keyword map) -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Discount Buddy">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Restaurant Deals &amp; Discounts Near You | Discount Buddy">
+  <meta property="og:description" content="Browse restaurants with live deals: 2-for-1 mains, money off the bill, combos and free extras. Filter by city and cuisine, then redeem free in the app.">
+  <meta property="og:image" content="https://discountbuddyapp.co.uk/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Discount Buddy — restaurant deals, 2-for-1s and rewards">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Restaurant Deals &amp; Discounts Near You | Discount Buddy">
+  <meta name="twitter:description" content="Browse restaurants with live deals: 2-for-1 mains, money off the bill, combos and free extras. Filter by city and cuisine, then redeem free in the app.">
+  <meta name="twitter:image" content="https://discountbuddyapp.co.uk/assets/img/og-image.jpg">
+  <meta name="apple-itunes-app" content="app-id=6760362068">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://discountbuddy.markitupgroup.com" crossorigin>
+  <link rel="dns-prefetch" href="https://discountbuddy.markitupgroup.com">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://discountbuddyapp.co.uk/#organization", "name": "Discount Buddy", "url": "https://discountbuddyapp.co.uk/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://discountbuddyapp.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Restaurants", "item": "https://discountbuddyapp.co.uk/restaurants.html"}]}, {"@type": "WebPage", "@id": "https://discountbuddyapp.co.uk/restaurants.html#webpage", "url": "https://discountbuddyapp.co.uk/restaurants.html", "name": "Restaurant Deals & Discounts Near You | Discount Buddy", "description": "Browse restaurants with live deals: 2-for-1 mains, money off the bill, combos and free extras. Filter by city and cuisine, then redeem free in the app.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://discountbuddyapp.co.uk/#website"}}]}</script>
+  <!-- /SEO -->
   <meta name="theme-color" content="#8B5CF6">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -22,7 +43,7 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px">
           <div>
             <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a>›<span>Restaurants</span></nav>
-            <h1 id="listing-title">Restaurants</h1>
+            <h1 id="listing-title">Restaurant deals near you</h1>
             <span class="result-count" id="result-count"></span>
           </div>
           <label class="city-select"><span>📍 City</span><select id="city-filter" aria-label="Choose city"></select></label>
@@ -63,14 +84,15 @@
       </div>
 
       <div class="prose" style="margin-top:64px;max-width:none">
-        <h2 style="font-size:1.5rem">Restaurant deals with Discount Buddy</h2>
+        <h2 style="font-size:1.5rem" id="seo-heading">Restaurant deals with Discount Buddy</h2>
         <p class="muted">Discount Buddy helps you discover independent restaurants, cafés and bars near you and save with exclusive offers — from 2-for-1 mains and cocktails to percentage discounts, free extras and limited-time flash deals. Choose a deal, reserve a table if you like, and redeem it in seconds by showing your QR code to staff. It's free for diners, with no subscription.</p>
+        <div id="seo-links"></div>
       </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
