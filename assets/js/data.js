@@ -24,6 +24,8 @@ window.DB = (function () {
   var config = {
     brand: "Discount Buddy",
     company: "MarkitUp Group Limited",
+    companyNumber: "16979278",
+    registeredOffice: "Office 339, Regus Admirals Park, Victory Way, Crossways Business Park, Dartford, Kent, England, DA2 6QD",
     parentSite: "https://markitupgroup.com",
     country: "United Kingdom",
     apiBase: resolveApiBase(),

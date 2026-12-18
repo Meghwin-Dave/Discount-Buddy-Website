@@ -233,7 +233,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© ${year} Discount Buddy — a <a href="${C.parentSite}" target="_blank" rel="noopener">${C.company}</a> venture. ${C.country}.</span>
+          <span>© ${year} Discount Buddy — a <a href="${C.parentSite}" target="_blank" rel="noopener">${C.company}</a> venture. Company no. ${C.companyNumber}. Registered office: ${C.registeredOffice}.</span>
           <div class="links">
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms.html">Terms &amp; Conditions</a>

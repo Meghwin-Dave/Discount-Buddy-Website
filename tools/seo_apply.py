@@ -127,7 +127,9 @@ PAGES = {
 ORG = {
     "@type": "Organization", "@id": f"{SITE}/#organization", "name": "Discount Buddy",
     "url": f"{SITE}/", "logo": f"{SITE}/assets/img/icon.png",
-    "parentOrganization": {"@type": "Organization", "name": "MarkitUp Group Limited", "url": "https://markitupgroup.com"},
+    "parentOrganization": {"@type": "Organization", "name": "MarkitUp Group Limited", "legalName": "MarkitUp Group Ltd", "url": "https://markitupgroup.com",
+                           "address": {"@type": "PostalAddress", "streetAddress": "Office 339, Regus Admirals Park, Victory Way, Crossways Business Park",
+                                       "addressLocality": "Dartford", "addressRegion": "Kent", "postalCode": "DA2 6QD", "addressCountry": "GB"}},
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "discountbuddy@markitupgroup.com", "areaServed": "GB", "availableLanguage": "en-GB"},
 }
 WEBSITE = {
